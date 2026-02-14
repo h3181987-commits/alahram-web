@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لوحة التحكم</title>
+</head>
+<body>
+<h1>لوحة التحكم</h1>
+
+<h2>إضافة منتج جديد</h2>
+<form id="addProductForm" enctype="multipart/form-data">
+  اسم المنتج: <input type="text" name="name" required><br>
+  السعر: <input type="number" name="price" required><br>
+  القسم: 
+  <select name="category" required>
+    <option>الثريات الكريستال</option>
+    <option>الجداريات</option>
+    <option>الثريات اللد</option>
+    <option>المعلقات اللد(عوايل)</option>
+    <option>المعلقات العادية(عوايل)</option>
+    <option>الخارجيات</option>
+    <option>الثريات العادية</option>
+    <option>خصومات وتصفيات</option>
+  </select><br>
+  الصورة: <input type="file" name="image" required><br>
+  <button type="submit">إضافة المنتج</button>
+</form>
+
+<script>
+const form = document.getElementById('addProductForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const formData = new FormData(form);
+  const res = await fetch('/api/products', {
+    method: 'POST',
+    body: formData
+  });
+  const data = await res.json();
+  alert(data.message);
+});
+</script>
+</body>
+</html>
