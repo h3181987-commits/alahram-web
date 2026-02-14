@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأهرام</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+        header { background: #1a1a1a; color: white; padding: 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 2em; }
+        nav { display: flex; justify-content: center; gap: 20px; background: #333; padding: 10px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        section { padding: 20px; max-width: 1200px; margin: auto; }
+        .welcome { text-align: center; margin-bottom: 30px; }
+        .products { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 20px; }
+        .product { background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .product img { max-width: 100%; height: 150px; object-fit: cover; border-radius: 5px; margin-bottom: 10px; }
+        footer { background: #1a1a1a; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+        @media (max-width: 600px) {
+            nav { flex-direction: column; }
+            .products { grid-template-columns: 1fr; }
+        }
+        select { padding: 5px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>شركة الأهرام</h1>
+    </header>
+
+    <nav>
+        <a href="#welcome">الرئيسية</a>
+        <a href="#products">منتجاتنا</a>
+        <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <section id="welcome" class="welcome">
+        <h2>مرحباً بكم في الأهرام</h2>
+        <p>أفضل المنتجات بجودة عالية وأقسام متنوعة لتسهيل اختيارك.</p>
+    </section>
+
+    <section id="products">
+        <h2>منتجاتنا</h2>
+        <div style="text-align:center; margin-bottom:20px;">
+            <label>اختر القسم: </label>
+            <select id="categorySelect" onchange="loadProductsByCategory()">
+                <option value="">جميع الأقسام</option>
+                <option value="أجهزة كهربائية">أجهزة كهربائية</option>
+                <option value="أثاث">أثاث</option>
+                <option value="ملابس">ملابس</option>
+            </select>
+        </div>
+        <div class="products" id="productsGrid"></div>
+    </section>
+
+    <section id="contact">
+        <h2>تواصل معنا</h2>
+        <p>📞 الهاتف: 123456789</p>
+        <p>📧 البريد الإلكتروني: info@alahram.com</p>
+        <p>🌐 وسائل التواصل:</p>
+        <p>
+            <a href="#" target="_blank">فيسبوك</a> | 
+            <a href="#" target="_blank">إنستغرام</a> | 
+            <a href="#" target="_blank">تويتر</a>
+        </p>
+    </section>
+
+    <footer>
+        &copy; 2026 الأهرام - جميع الحقوق محفوظة
+    </footer>
+
+    <script>
+        async function loadProducts(category = "") {
+            try {
+                let url = '/api/services';
+                if (category) {
+                    url = `/api/services/category/${encodeURIComponent(category)}`;
+                }
+                const res = await fetch(url);
+                const products = await res.json();
+                const grid = document.getElementById('productsGrid');
+                grid.innerHTML = '';
+                products.forEach(prod => {
+                    const div = document.createElement('div');
+                    div.classList.add('product');
+                    div.innerHTML = `
+                        <img src="/uploads/${prod.image}" alt="${prod.name}">
+                        <h3>${prod.name}</h3>
+                        <p>السعر: ${prod.price} ر.س</p>
+                        <p>القسم: ${prod.category}</p>
+                    `;
+                    grid.appendChild(div);
+                });
+            } catch (err) {
+                console.error("حدث خطأ في تحميل المنتجات:", err);
+            }
+        }
+
+        function loadProductsByCategory() {
+            const select = document.getElementById('categorySelect');
+            loadProducts(select.value);
+        }
+
+        loadProducts();
+    </script>
+</body>
+</html>

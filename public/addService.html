@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة خدمة جديدة - الأهرام</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f9f9f9; }
+        h1 { text-align: center; color: #333; }
+        form { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; }
+        button { background-color: #333; color: #fff; border: none; cursor: pointer; }
+        button:hover { background-color: #555; }
+        .message { text-align: center; color: green; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<h1>إضافة خدمة جديدة</h1>
+
+<form id="serviceForm" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="اسم الخدمة" required>
+    <input type="number" name="price" placeholder="سعر الخدمة" required>
+    <input type="file" name="image" accept="image/*">
+    <button type="submit">إضافة الخدمة</button>
+</form>
+
+<p class="message" id="message"></p>
+
+<script>
+const form = document.getElementById('serviceForm');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = new FormData(form);
+
+    const res = await fetch('/api/services/upload', {
+        method: 'POST',
+        body: formData
+    });
+
+    const data = await res.json();
+    const msg = document.getElementById('message');
+
+    if (res.ok) {
+        msg.innerText = "تمت إضافة الخدمة بنجاح!";
+        form.reset();
+    } else {
+        msg.innerText = "حدث خطأ: " + data.message;
+    }
+});
+</script>
+
+</body>
+</html>
